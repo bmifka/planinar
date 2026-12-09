@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <title>Planinar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a2b">
+  <meta name="description" content="Offline planinarska karta: topo, satelit, staze, GPS, GPX.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="topbar">
+    <div id="gpsinfo" class="pill hidden"></div>
+    <div id="netinfo" class="pill hidden">Offline</div>
+  </div>
+
+  <div id="rec-banner" class="hidden">● Snimam trasu · <span id="rec-stats">0 m</span></div>
+
+  <nav id="fab">
+    <button id="btn-locate" title="Moja lokacija" aria-label="Moja lokacija">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" fill="none"/></svg>
+    </button>
+    <button id="btn-layers" title="Slojevi" aria-label="Slojevi">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5" fill="none"/><path d="m2 17.5 10 5 10-5" fill="none"/></svg>
+    </button>
+    <button id="btn-offline" title="Offline karte" aria-label="Offline karte">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12" fill="none"/><path d="m7 10 5 5 5-5" fill="none"/><path d="M4 19h16" fill="none"/></svg>
+    </button>
+    <button id="btn-tracks" title="GPX i snimanje" aria-label="GPX i snimanje">
+      <svg viewBox="0 0 24 24"><path d="M4 20c3-1 3-6 7-7s5-5 9-9" fill="none"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/></svg>
+    </button>
+    <button id="btn-meteo" title="Meteo" aria-label="Meteo">
+      <svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18z" fill="none"/></svg>
+    </button>
+  </nav>
+
+  <!-- Slojevi -->
+  <section id="sheet-layers" class="sheet hidden" aria-label="Slojevi">
+    <header><h2>Slojevi</h2><button class="close" aria-label="Zatvori">✕</button></header>
+    <div class="group">
+      <label class="radio"><input type="radio" name="base" value="topo" checked> Topo karta <small>(OpenTopoMap)</small></label>
+      <label class="radio"><input type="radio" name="base" value="sat"> Satelit <small>(Esri)</small></label>
+    </div>
+    <div class="group">
+      <label class="check"><input type="checkbox" id="ov-trails" checked> Markirane planinarske staze <small>(Waymarked Trails)</small></label>
+    </div>
+    <p class="hint">Sve što pregledaš spremi se u mobitel, a za cijelo područje koristi „Offline karte”.</p>
+  </section>
+
+  <!-- Offline -->
+  <section id="sheet-offline" class="sheet hidden" aria-label="Offline karte">
+    <header><h2>Offline karte</h2><button class="close" aria-label="Zatvori">✕</button></header>
+    <p class="hint">Zumiraj kartu na područje koje želiš (npr. jedna planina) i stisni Skini. Najbolje kod kuće na Wi‑Fiju.</p>
+    <div class="group">
+      <label class="check"><input type="checkbox" id="dl-topo" checked> Topo karta</label>
+      <label class="check"><input type="checkbox" id="dl-trails" checked> Staze</label>
+      <label class="check"><input type="checkbox" id="dl-sat"> Satelit</label>
+      <label class="row">Detalji do zooma
+        <select id="dl-maxzoom">
+          <option value="14">14 (pregled)</option>
+          <option value="15" selected>15 (staze)</option>
+          <option value="16">16 (detaljno)</option>
+          <option value="17">17 (najdetaljnije)</option>
+        </select>
+      </label>
+    </div>
+    <div id="dl-estimate" class="estimate"></div>
+    <div id="dl-progress" class="hidden"><div class="bar"><div></div></div><span></span></div>
+    <div class="buttons">
+      <button id="dl-start" class="primary">Skini ovo područje</button>
+      <button id="dl-cancel" class="hidden">Prekini</button>
+    </div>
+    <h3>Spremljena područja</h3>
+    <ul id="regions" class="list"></ul>
+    <div id="storage" class="hint"></div>
+    <div class="buttons"><button id="dl-clear" class="danger">Obriši sve offline karte</button></div>
+  </section>
+
+  <!-- GPX / snimanje -->
+  <section id="sheet-tracks" class="sheet hidden" aria-label="Trase">
+    <header><h2>Trase</h2><button class="close" aria-label="Zatvori">✕</button></header>
+    <div class="buttons">
+      <label class="button primary">Otvori GPX<input type="file" id="gpx-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden></label>
+      <button id="rec-toggle">● Snimaj trasu</button>
+    </div>
+    <p class="hint">Za snimanje drži aplikaciju otvorenom (ekran ostaje upaljen). Kad ugasiš ekran, Android može zaustaviti GPS.</p>
+    <ul id="tracks" class="list"></ul>
+  </section>
+
+  <!-- Meteo -->
+  <section id="sheet-meteo" class="sheet tall hidden" aria-label="Meteo">
+    <header><h2>Meteo · WRF (meteo.uniri.hr)</h2><button class="close" aria-label="Zatvori">✕</button></header>
+    <div class="tabs" id="meteo-tabs">
+      <button data-p="temp" class="active">Temp</button>
+      <button data-p="rain">Kiša</button>
+      <button data-p="cloud">Oblaci</button>
+      <button data-p="wind">Vjetar</button>
+      <button data-p="gust">Udari</button>
+      <button data-p="cape">CAPE</button>
+    </div>
+    <div id="meteo-body">
+      <iframe id="meteo-frame" title="Meteo prognoza" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      <div id="meteo-offline" class="hidden">Meteo prognoza treba internet.</div>
+    </div>
+    <p class="hint"><a href="https://meteo.uniri.hr/" target="_blank" rel="noopener">Otvori meteo.uniri.hr</a></p>
+  </section>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
