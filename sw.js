@@ -1,12 +1,12 @@
 /* Service worker: aplikacija radi offline, pločice karata se spremaju u memoriju */
-const APP_CACHE = 'app-v1';
+const APP_CACHE = 'app-v2';
 const TILE_CACHE = 'tiles-v1';
 const APP_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css',
   'vendor/images/layers.png', 'vendor/images/layers-2x.png',
   'vendor/images/marker-icon.png', 'vendor/images/marker-icon-2x.png', 'vendor/images/marker-shadow.png',
-  'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'meteo.js',
 ];
 const TILE_HOSTS = ['tile.opentopomap.org', 'server.arcgisonline.com', 'tile.waymarkedtrails.org'];
 
@@ -41,6 +41,9 @@ self.addEventListener('fetch', (e) => {
     })());
     return;
   }
+
+  // Kopija meteo popisa (meteo/*.json) uvijek ide s mreže
+  if (url.origin === self.location.origin && /\/meteo\/[^/]+\.json$/.test(url.pathname)) return;
 
   // Datoteke aplikacije: iz memorije odmah, a u pozadini osvježi s mreže
   if (url.origin === self.location.origin) {

@@ -93,27 +93,31 @@
     <ul id="tracks" class="list"></ul>
   </section>
 
-  <!-- Meteo -->
-  <section id="sheet-meteo" class="sheet tall hidden" aria-label="Meteo">
-    <header><h2>Meteo · WRF (meteo.uniri.hr)</h2><button class="close" aria-label="Zatvori">✕</button></header>
-    <div class="tabs" id="meteo-tabs">
-      <button data-p="temp" class="active">Temp</button>
-      <button data-p="rain">Kiša</button>
-      <button data-p="cloud">Oblaci</button>
-      <button data-p="wind">Vjetar</button>
-      <button data-p="gust">Udari</button>
-      <button data-p="cape">CAPE</button>
+  <!-- Meteo traka -->
+  <section id="meteo-bar" class="hidden" aria-label="Meteo prognoza">
+    <div class="meteo-head">
+      <div id="meteo-cats" class="tabs"></div>
+      <button id="meteo-close" class="close" aria-label="Zatvori meteo">✕</button>
     </div>
-    <div id="meteo-body">
-      <iframe id="meteo-frame" title="Meteo prognoza" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      <div id="meteo-offline" class="hidden">Meteo prognoza treba internet.</div>
+    <div class="meteo-row">
+      <button id="meteo-prev" aria-label="Ranije">‹</button>
+      <button id="meteo-play" aria-label="Pokreni">▶</button>
+      <button id="meteo-next" aria-label="Kasnije">›</button>
+      <span id="meteo-time">–</span>
     </div>
-    <p class="hint"><a href="https://meteo.uniri.hr/" target="_blank" rel="noopener">Otvori meteo.uniri.hr</a></p>
+    <input id="meteo-slider" type="range" min="0" max="0" value="0" aria-label="Vrijeme prognoze">
+    <div id="meteo-legend"><img alt="Legenda"></div>
+    <div id="meteo-msg" class="hint hidden"></div>
+    <div class="meteo-foot">
+      <label>Prozirnost <input id="meteo-opacity" type="range" min="0.3" max="1" step="0.05"></label>
+      <a href="https://meteo.uniri.hr/" target="_blank" rel="noopener">WRF · FIZRI &amp; HPC Bura</a>
+    </div>
   </section>
 
   <div id="toast" class="hidden"></div>
 
   <script src="vendor/leaflet.js"></script>
   <script src="app.js"></script>
+  <script src="meteo.js"></script>
 </body>
 </html>

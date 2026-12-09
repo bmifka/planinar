@@ -70,12 +70,11 @@ function haversine(a, b) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- ploče ---------- */
-const sheets = ['layers', 'offline', 'tracks', 'meteo'];
+const sheets = ['layers', 'offline', 'tracks'];
 function openSheet(name) {
   for (const s of sheets) $(`#sheet-${s}`).classList.toggle('hidden', s !== name);
   regionLayer[name === 'offline' ? 'addTo' : 'remove'](map);
   if (name === 'offline') { updateEstimate(); renderRegions(); }
-  if (name === 'meteo') loadMeteo();
 }
 function closeSheets() { openSheet(null); }
 document.querySelectorAll('.sheet .close').forEach((b) => b.addEventListener('click', closeSheets));
@@ -83,7 +82,6 @@ map.on('click', closeSheets);
 $('#btn-layers').addEventListener('click', () => openSheet('layers'));
 $('#btn-offline').addEventListener('click', () => openSheet('offline'));
 $('#btn-tracks').addEventListener('click', () => { renderTracks(); openSheet('tracks'); });
-$('#btn-meteo').addEventListener('click', () => openSheet('meteo'));
 
 /* ---------- online / offline ---------- */
 function netStatus() { $('#netinfo').classList.toggle('hidden', navigator.onLine); }
@@ -475,21 +473,6 @@ function stopRec() {
 }
 $('#rec-toggle').addEventListener('click', () => (recording ? stopRec() : startRec()));
 if (rec) { startRec(true); toast('Nastavljam snimanje trase.'); }
-
-/* ---------- meteo (meteo.uniri.hr) ---------- */
-let meteoPage = 'temp';
-function loadMeteo() {
-  const offline = !navigator.onLine;
-  $('#meteo-offline').classList.toggle('hidden', !offline);
-  $('#meteo-frame').classList.toggle('hidden', offline);
-  if (offline) return;
-  const src = `https://meteo.uniri.hr/${meteoPage}.html`;
-  if ($('#meteo-frame').src !== src) $('#meteo-frame').src = src;
-}
-document.querySelectorAll('#meteo-tabs button').forEach((b) => b.addEventListener('click', () => {
-  document.querySelectorAll('#meteo-tabs button').forEach((x) => x.classList.toggle('active', x === b));
-  meteoPage = b.dataset.p; loadMeteo();
-}));
 
 /* ---------- service worker ---------- */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW', e));
