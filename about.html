@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <title>O aplikaciji · Planinar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a2b">
+  <meta name="description" content="Planinar: besplatna offline planinarska karta s topografijom, satelitom, markiranim stazama, GPS-om, GPX-om i WRF meteo prognozom. Bez reklama.">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root { --bg: #16241c; --panel: #1f3a2b; --panel-2: #274736; --text: #f1f5f2; --muted: #a9bdb0; --accent: #f2a541; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 24px 18px calc(40px + env(safe-area-inset-bottom, 0px)); }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    header img { width: 64px; height: 64px; }
+    h1 { font-size: 28px; margin: 0; }
+    .tag { color: var(--muted); margin: 0; }
+    h2 { font-size: 20px; margin: 32px 0 10px; color: var(--accent); }
+    h3 { font-size: 17px; margin: 18px 0 6px; }
+    p, li { color: var(--text); }
+    ul, ol { padding-left: 22px; }
+    li { margin: 4px 0; }
+    a { color: var(--accent); }
+    .cta { display: inline-block; margin: 18px 0 4px; background: var(--accent); color: #222; font-weight: 700;
+      text-decoration: none; padding: 13px 22px; border-radius: 12px; }
+    .card { background: var(--panel); border-radius: 14px; padding: 4px 18px 10px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 8px 6px; border-bottom: 1px solid var(--panel-2); vertical-align: top; }
+    td:first-child { width: 44px; font-size: 22px; text-align: center; }
+    .note { color: var(--muted); font-size: 15px; }
+    kbd { background: var(--panel-2); border-radius: 5px; padding: 1px 6px; font: inherit; }
+    footer { margin-top: 36px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon-192.png" alt="">
+    <div>
+      <h1>Planinar</h1>
+      <p class="tag">Offline planinarska karta: bez reklama, bez registracije, besplatno.</p>
+    </div>
+  </header>
+
+  <a class="cta" href="./">Otvori kartu</a>
+
+  <h2>Što ima</h2>
+  <ul>
+    <li><b>Topografska karta</b> s izohipsama i sjenčanjem reljefa, ili <b>satelitska snimka</b></li>
+    <li><b>Markirane planinarske staze</b>, uključujući HPS markacije</li>
+    <li><b>GPS</b>: gdje si, smjer kretanja, nadmorska visina i točnost</li>
+    <li><b>Offline karte</b>: skineš područje kod kuće i karta radi u brdima bez signala</li>
+    <li><b>GPX</b>: otvori trasu (duljina, uspon, spust) ili snimi svoju i podijeli je</li>
+    <li><b>Meteo prognoza</b> (WRF model) preko karte: vjetar, udari, kiša, oblaci, temperatura, za Istru, Kvarner, Gorski kotar i sjeverni Velebit</li>
+  </ul>
+
+  <h2>Instalacija na mobitel</h2>
+  <div class="card">
+    <h3>Android</h3>
+    <ol>
+      <li>Otvori ovu stranicu u <b>Chromeu</b>.</li>
+      <li>Stisni <kbd>⋮</kbd> gore desno i odaberi <b>Instaliraj aplikaciju</b> ili <b>Dodaj na početni zaslon</b>.</li>
+      <li>Na početnom zaslonu pojavi se ikona <b>Planinar</b>.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>iPhone</h3>
+    <ol>
+      <li>Otvori ovu stranicu u <b>Safariju</b>.</li>
+      <li>Stisni <b>Dijeli</b> (kvadrat sa strelicom) i odaberi <b>Dodaj na početni zaslon</b>.</li>
+    </ol>
+    <p class="note">Na iPhoneu offline karte rade, ali ih iOS može obrisati ako aplikaciju dugo ne otvaraš.</p>
+  </div>
+  <p class="note">Kad aplikacija prvi put pita za lokaciju, odaberi <b>Dopusti</b>.</p>
+
+  <h2>Gumbi</h2>
+  <table>
+    <tr><td>◎</td><td><b>Lokacija.</b> Prvi dodir pokaže gdje si i karta te prati. Kad pomakneš kartu, praćenje stane, a dodir te opet centrira. Treći dodir gasi GPS.</td></tr>
+    <tr><td>≋</td><td><b>Slojevi.</b> Topo ili satelit, a staze pališ i gasiš.</td></tr>
+    <tr><td>⬇</td><td><b>Offline karte.</b> Skini područje koje vidiš na ekranu.</td></tr>
+    <tr><td>〰</td><td><b>Trase.</b> Otvori GPX ili snimi svoju trasu.</td></tr>
+    <tr><td>☁</td><td><b>Meteo.</b> Prognoza preko karte, a vrijeme biraš kliznikom.</td></tr>
+  </table>
+
+  <h2>Prije izleta</h2>
+  <ol>
+    <li>Kod kuće na Wi-Fiju zumiraj kartu na planinu na koju ideš.</li>
+    <li>Stisni <kbd>⬇</kbd>, odaberi slojeve i stisni <b>Skini ovo područje</b>.</li>
+    <li>Provjeri: uključi <b>način rada u zrakoplovu</b> i karta se i dalje mora vidjeti.</li>
+  </ol>
+  <p class="note">GPS radi bez interneta. Za snimanje trase drži aplikaciju otvorenom: ekran ostaje upaljen, a kad ga ugasiš, telefon može zaustaviti GPS.
+    Meteo prognoza treba internet.</p>
+
+  <h2>Privatnost</h2>
+  <p>Nema računa, reklama ni praćenja. Tvoja lokacija, trase i skinute karte ostaju <b>samo na tvom mobitelu</b>. Ništa se ne šalje autoru aplikacije.
+    Karte i prognoza dohvaćaju se izravno s izvora navedenih dolje.</p>
+
+  <h2>Izvori</h2>
+  <ul>
+    <li>Topo karta: <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA), podaci © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> suradnici</li>
+    <li>Staze: <a href="https://hiking.waymarkedtrails.org">Waymarked Trails</a>, podaci © OpenStreetMap</li>
+    <li>Satelit: © Esri, Maxar, Earthstar Geographics</li>
+    <li>Meteo: <a href="https://meteo.uniri.hr/">WRF prognoza, FIZRI &amp; HPC Bura</a> (Sveučilište u Rijeci)</li>
+    <li>Karta u aplikaciji: <a href="https://leafletjs.com">Leaflet</a></li>
+  </ul>
+  <p class="note">Karte su besplatne usluge koje održavaju volonteri. Skidaj samo područja koja ti stvarno trebaju.</p>
+
+  <p class="note"><b>Napomena:</b> karta i prognoza služe kao pomoć i ne zamjenjuju vlastitu procjenu na terenu.
+    Ucrtane staze mogu biti netočne ili zatvorene, a prognoza se razlikuje od stvarnog vremena, posebno u planinama.</p>
+
+  <a class="cta" href="./">Otvori kartu</a>
+
+  <footer>Planinar · radi u pregledniku, bez instalacije iz trgovine</footer>
+</main>
+</body>
+</html>

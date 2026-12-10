@@ -22,6 +22,9 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
   display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
 .pill { background: rgba(22, 36, 28, .88); color: var(--text); padding: 6px 10px; border-radius: 999px;
   font-size: 14px; font-variant-numeric: tabular-nums; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+#btn-about { margin-left: auto; pointer-events: auto; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(22, 36, 28, .88); color: var(--text); display: grid; place-items: center; text-decoration: none;
+  font: italic 700 18px Georgia, serif; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 #netinfo { background: var(--accent); color: #222; font-weight: 600; }
 
 #rec-banner { position: fixed; top: calc(48px + var(--safe-t)); left: 50%; transform: translateX(-50%);
