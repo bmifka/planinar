@@ -1,5 +1,5 @@
 /* Service worker: aplikacija radi offline, pločice karata se spremaju u memoriju */
-const APP_CACHE = 'app-v3';
+const APP_CACHE = 'app-v4';
 const TILE_CACHE = 'tiles-v1';
 const APP_FILES = [
   './', 'index.html', 'about.html', 'style.css', 'app.js', 'manifest.webmanifest',
@@ -11,7 +11,7 @@ const APP_FILES = [
 const TILE_HOSTS = ['tile.opentopomap.org', 'server.arcgisonline.com', 'tile.waymarkedtrails.org'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(APP_CACHE).then((c) => c.addAll(APP_FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(APP_CACHE).then((c) => c.addAll(APP_FILES.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       const cache = await caches.open(APP_CACHE);
       const hit = await cache.match(req, { ignoreSearch: true });
-      const net = fetch(req).then((res) => {
+      const net = fetch(req.url, { cache: 'no-cache' }).then((res) => {
         if (res.ok) cache.put(req, res.clone());
         return res;
       }).catch(() => null);
