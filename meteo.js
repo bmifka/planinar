@@ -30,7 +30,7 @@ const STRIPS = 8; // traka po visini: ispravlja razliku između projekcije slike
 
 const meteo = {
   on: false, cat: store.get('meteoCat', 'WIND'), slides: [], idx: 0, generated: null,
-  overlays: [], index: {}, playing: null, size: null, loadToken: 0,
+  overlays: [], index: {}, stale: false, playing: null, size: null, loadToken: 0,
   opacity: store.get('meteoOpacity', 0.75),
 };
 
@@ -90,20 +90,24 @@ function mirrorUrls(cat) {
   }
   return urls;
 }
+const genTime = (g) => { const t = Date.parse(String(g || '').replace(' UTC', 'Z').replace(' ', 'T')); return isNaN(t) ? 0 : t; };
+async function fetchIndex(u) {
+  try {
+    const r = await fetch(`${u}${u.includes('?') ? '&' : '?'}v=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) return null;
+    const data = await r.json();
+    return Array.isArray(data.slides) ? data : null;
+  } catch { return null; } // CORS, mreža ili neispravan JSON
+}
+// Pita sve izvore odjednom i uzima najsvježiji popis (prema polju "generated").
 async function loadIndex(cat) {
   const c = meteo.index[cat];
   if (c && Date.now() - c.at < 10 * 60 * 1000) return c.data;
-  for (const u of mirrorUrls(cat)) {
-    try {
-      const r = await fetch(`${u}${u.includes('?') ? '&' : '?'}v=${Date.now()}`, { cache: 'no-store' });
-      if (!r.ok) continue;
-      const data = await r.json();
-      if (!Array.isArray(data.slides)) continue;
-      meteo.index[cat] = { at: Date.now(), data };
-      return data;
-    } catch { /* sljedeći izvor */ }
-  }
-  return null;
+  const all = (await Promise.all(mirrorUrls(cat).map(fetchIndex))).filter(Boolean);
+  if (!all.length) return null;
+  const data = all.reduce((a, b) => (genTime(b.generated) > genTime(a.generated) ? b : a));
+  meteo.index[cat] = { at: Date.now(), data };
+  return data;
 }
 const slideTime = (f) => {
   const m = f.match(/(\d{4})-(\d\d)-(\d\d)_(\d\d)-(\d\d)-(\d\d)\.png$/);
@@ -130,7 +134,10 @@ async function loadCat(cat) {
   let best = 0;
   meteo.slides.forEach((s, i) => { if (Math.abs(s.t - now) < Math.abs(meteo.slides[best].t - now)) best = i; });
   const last = meteo.slides[meteo.slides.length - 1].t;
-  setMeteoMsg(last < now - 3600e3 ? `Stara prognoza: zadnja slika je za ${fmtTime(last)}.` : '');
+  const gen = genTime(data.generated);
+  meteo.stale = gen && now - gen > 12 * 3600e3; // novi popis inače stiže svakih nekoliko sati
+  if (meteo.stale) setMeteoMsg(`Popis prognoza je zastario (od ${fmtTime(gen)}). Slike možda više nisu na serveru.`);
+  else setMeteoMsg(last < now - 3600e3 ? `Stara prognoza: zadnja slika je za ${fmtTime(last)}.` : '');
   updateSlider();
   showSlide(best);
 }
@@ -149,10 +156,17 @@ function showSlide(i) {
   const img = new Image(); // učitaj pa tek onda zamijeni, da nema treptanja
   img.onload = () => {
     if (token !== meteo.loadToken || !meteo.on) return;
+    if ($('#meteo-msg').textContent.startsWith('Slika za')) setMeteoMsg(''); // greška prethodne slike
     showImage(s.url, img.naturalWidth, img.naturalHeight);
     const nx = meteo.slides[(meteo.idx + 1) % meteo.slides.length]; if (nx) new Image().src = nx.url; // unaprijed
   };
-  img.onerror = () => { if (token === meteo.loadToken) setMeteoMsg('Slika prognoze se ne može učitati.'); };
+  img.onerror = () => {
+    if (token !== meteo.loadToken) return;
+    const gen = genTime(meteo.generated);
+    setMeteoMsg(meteo.stale
+      ? `Popis prognoza je zastario (od ${fmtTime(gen)}) i ta slika više nije na serveru. Svjež popis zasad nije dostupan.`
+      : `Slika za ${fmtTime(s.t)} se ne može učitati s meteo.uniri.hr.`);
+  };
   img.src = s.url;
 }
 function stopPlay() { if (meteo.playing) { clearInterval(meteo.playing); meteo.playing = null; } $('#meteo-play').textContent = '▶'; }

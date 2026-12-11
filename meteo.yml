@@ -1,0 +1,46 @@
+# Svakih pola sata kopira popis prognoza (data/*.json) s meteo.uniri.hr u ovaj repozitorij,
+# jer server zasad ne dopušta da ga aplikacija čita izravno (nema CORS zaglavlja).
+# Kad se na meteo.uniri.hr doda "Access-Control-Allow-Origin: *", ovo više ne treba.
+name: Meteo popis
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skini popise prognoza
+        run: |
+          mkdir -p meteo
+          fail=0
+          for c in TEMP RAIN CLOUD WIND GUST CAPE; do
+            code=$(curl -sS --max-time 30 -A "Mozilla/5.0 (planinar meteo mirror)" \
+                   -w '%{http_code}' -o "meteo/$c.json.tmp" "https://meteo.uniri.hr/data/$c.json") || code="curl-greska"
+            if [ "$code" = "200" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d['slides'], list)" "meteo/$c.json.tmp"; then
+              mv "meteo/$c.json.tmp" "meteo/$c.json"
+              echo "OK   $c ($(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['generated'])" "meteo/$c.json"))"
+            else
+              rm -f "meteo/$c.json.tmp"
+              echo "::error::$c.json nije dohvacen (odgovor: $code)"
+              fail=1
+            fi
+          done
+          echo "FAIL=$fail" >> "$GITHUB_ENV"
+      - name: Spremi ako ima promjena
+        run: |
+          git config user.name "meteo-bot"
+          git config user.email "meteo-bot@users.noreply.github.com"
+          git add meteo
+          git diff --cached --quiet || (git commit -m "Meteo popis $(date -u +%F_%H:%M)" && git push)
+      - name: Javi gresku ako dohvat nije uspio
+        if: env.FAIL == '1'
+        run: |
+          echo "::error::Popis prognoza s meteo.uniri.hr nije osvjezen. Aplikacija prikazuje stari popis."
+          exit 1
