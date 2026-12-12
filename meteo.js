@@ -194,7 +194,7 @@ function setMeteo(on) {
   $('#meteo-bar').classList.toggle('hidden', !on);
   $('#btn-meteo').classList.toggle('active', on);
   document.body.classList.toggle('meteo-on', on);
-  if (on) { closeSheets(); loadCat(meteo.cat); } else { stopPlay(); clearOverlays(); meteo.loadToken++; }
+  if (on) { closeSheets(); if (prof.src) closeProfile(); loadCat(meteo.cat); } else { stopPlay(); clearOverlays(); meteo.loadToken++; }
 }
 $('#btn-meteo').addEventListener('click', () => setMeteo(!meteo.on));
 $('#meteo-close').addEventListener('click', () => setMeteo(false));

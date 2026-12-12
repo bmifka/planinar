@@ -389,16 +389,18 @@ function renderTracks() {
     const li = document.createElement('li');
     li.innerHTML = `<span class="swatch" style="background:${t.color}"></span>
       <div class="grow"><div class="name">${esc(t.name)}</div><small>${fmtKm(s.dist || 0)}${s.up ? ` · ↑${Math.round(s.up)} m ↓${Math.round(s.down)} m` : ''}${s.max != null ? ` · najviše ${Math.round(s.max)} m` : ''}</small></div>
-      <button data-a="vis" aria-label="Prikaži/sakrij">${t.visible ? '👁' : '—'}</button><button data-a="go" aria-label="Zumiraj">⌖</button><button data-a="exp" aria-label="Spremi GPX">⤓</button><button data-a="del" aria-label="Obriši">✕</button>`;
+      <button data-a="prof" aria-label="Visinski profil">📈</button><button data-a="vis" aria-label="Prikaži/sakrij">${t.visible ? '👁' : '—'}</button><button data-a="go" aria-label="Zumiraj">⌖</button><button data-a="exp" aria-label="Spremi GPX">⤓</button><button data-a="del" aria-label="Obriši">✕</button>`;
     li.querySelector('[data-a=vis]').onclick = () => {
       t.visible = !t.visible; const l = trackLayers.get(t.id);
       if (l) (t.visible ? l.addTo(map) : map.removeLayer(l)); saveTracks(); renderTracks();
     };
     li.querySelector('[data-a=go]').onclick = () => { if (t._bounds?.isValid()) { closeSheets(); map.fitBounds(t._bounds, { padding: [30, 30] }); } };
     li.querySelector('[data-a=exp]').onclick = () => exportGpx(t);
+    li.querySelector('[data-a=prof]').onclick = () => openProfile(t);
     li.querySelector('[data-a=del]').onclick = () => {
       if (!confirm(`Obrisati „${t.name}”?`)) return;
       const l = trackLayers.get(t.id); if (l) map.removeLayer(l); trackLayers.delete(t.id);
+      if (prof.src === t) closeProfile();
       tracks = tracks.filter((x) => x.id !== t.id); saveTracks(); renderTracks();
     };
     ul.appendChild(li);
@@ -477,6 +479,7 @@ function addRecPoint(f) {
     toast(`Snimanje je bilo prekinuto ${Math.round((f.t - last[3]) / 60000)} min (ugašen ekran?). Taj dio trase nedostaje. Koristi 🌙 Džep.`, 7000);
   }
   rec.pts.push(p); recLine.addLatLng([f.lat, f.lon], rings[rings.length - 1]); store.set('rec', rec); updateRecUi();
+  if (prof.src === 'rec') refreshProfile();
 }
 function stopRec() {
   recording = false;
@@ -488,6 +491,7 @@ function stopRec() {
     addTrack(name, toGpx(name, rec.pts), false);
     toast('Trasa spremljena. Možeš je izvesti kao GPX (⤓).');
   } else toast('Trasa je prekratka, nije spremljena.');
+  if (prof.src === 'rec') closeProfile();
   rec = null; store.set('rec', null); updateRecUi(); renderTracks();
 }
 $('#rec-toggle').addEventListener('click', () => (recording ? stopRec() : startRec()));
@@ -503,6 +507,7 @@ function setPocket(on) {
   else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 $('#rec-pocket').addEventListener('click', () => setPocket(true));
+$('#rec-prof').addEventListener('click', () => (prof.src === 'rec' ? closeProfile() : openProfile('rec')));
 const pocket = $('#pocket');
 pocket.addEventListener('pointerdown', (e) => {
   const H = innerHeight;
