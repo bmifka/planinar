@@ -407,7 +407,7 @@ function renderTracks() {
   }
 }
 function addTrack(name, gpx, fit = true) {
-  const t = { id: Date.now() + Math.random(), name, color: COLORS[tracks.length % COLORS.length], visible: true, gpx };
+  const t = { id: Date.now() + Math.random(), name, color: COLORS[tracks.length % COLORS.length], visible: true, gpx, msl: true };
   const layer = drawTrack(t);
   if (!layer) { toast(`„${name}” nije ispravan GPX.`); return; }
   tracks.push(t);
@@ -430,6 +430,23 @@ function exportGpx(t) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+/* Trase koje je Planinar snimio prije ispravka visine (geoid.js, objavljen 12.12.2026. u 09:17 UTC)
+   imaju visinu iznad elipsoida, oko 46 m previše. Ispravi ih jednom; oznaka msl znači da je visina dobra. */
+const GEOID_FIX_FROM = Date.UTC(2026, 11, 12, 9, 17);
+(function fixOldElevations() {
+  let n = 0;
+  for (const t of tracks) {
+    if (t.msl) continue;
+    if (t.id < GEOID_FIX_FROM && /creator="Planinar"/.test(t.gpx)) {
+      t.gpx = t.gpx.replace(/<trkpt lat="(-?[\d.]+)" lon="(-?[\d.]+)"><ele>(-?[\d.]+)<\/ele>/g,
+        (m, la, lo, e) => `<trkpt lat="${la}" lon="${lo}"><ele>${(+e - geoidN(+la, +lo)).toFixed(1)}</ele>`);
+      n++;
+    }
+    t.msl = true;
+  }
+  if (tracks.length) saveTracks();
+  if (n) setTimeout(() => toast(`Ispravljena nadmorska visina za ${n} ${n === 1 ? 'staru trasu' : 'stare trase'} (oko −46 m).`, 5000), 1500);
+})();
 for (const t of tracks) drawTrack(t);
 
 /* ---------- snimanje trase ---------- */

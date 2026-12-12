@@ -1,5 +1,5 @@
 /* Service worker: aplikacija radi offline, pločice karata se spremaju u memoriju */
-const APP_CACHE = 'app-v9';
+const APP_CACHE = 'app-v10';
 const TILE_CACHE = 'tiles-v1';
 const APP_FILES = [
   './', 'index.html', 'about.html', 'style.css', 'app.js', 'manifest.webmanifest',
