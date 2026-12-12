@@ -129,3 +129,25 @@ body.meteo-on .leaflet-bottom.leaflet-left { display: none; }
 .gps-heading { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-origin: 0 0; }
 .gps-heading::before { content: ""; position: absolute; left: -7px; top: -26px; border: 7px solid transparent;
   border-bottom: 14px solid var(--gps); }
+
+/* visinski profil */
+#profile { position: fixed; left: 8px; right: 78px; bottom: calc(8px + var(--safe-b)); z-index: 1050;
+  background: rgba(31, 58, 43, .95); border-radius: 14px; padding: 6px 10px 8px; box-shadow: 0 2px 12px rgba(0,0,0,.4);
+  max-width: 560px; }
+.prof-head { display: flex; align-items: center; gap: 6px; }
+#prof-title { flex: 1; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prof-head .close { width: 36px; height: 36px; font-size: 18px; }
+#prof-stats { font-variant-numeric: tabular-nums; }
+#prof-chart { margin-top: 4px; touch-action: none; user-select: none; -webkit-user-select: none; min-height: 40px; }
+#prof-chart svg { display: block; }
+#prof-chart text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+#prof-chart .pg { stroke: rgba(255,255,255,.08); stroke-width: 1; }
+#prof-chart .pb { stroke: rgba(255,255,255,.25); stroke-width: 1; }
+#prof-chart .pa { fill: rgba(242,165,65,.22); }
+#prof-chart .pl { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#prof-chart .px { stroke: var(--text); stroke-width: 1; stroke-dasharray: 3 3; }
+#prof-chart .pd { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+#prof-chart .hidden { display: none; }
+.prof-empty { padding: 14px 0; }
+#prof-read { font-variant-numeric: tabular-nums; color: var(--text); }
+body.profile-on .leaflet-bottom.leaflet-left { display: none; }

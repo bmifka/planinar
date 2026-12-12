@@ -22,6 +22,7 @@
   </div>
 
   <div id="rec-banner" class="hidden">● Snimam trasu · <span id="rec-stats">0 m</span>
+    <button id="rec-prof" title="Visinski profil">📈</button>
     <button id="rec-pocket" title="Crni ekran za džep: snimanje ne staje">🌙 Džep</button></div>
 
   <div id="pocket" class="hidden" aria-label="Džepni način">
@@ -105,6 +106,14 @@
     <ul id="tracks" class="list"></ul>
   </section>
 
+  <!-- Visinski profil -->
+  <section id="profile" class="hidden" aria-label="Visinski profil">
+    <div class="prof-head"><span id="prof-title"></span><button id="prof-close" class="close" aria-label="Zatvori profil">✕</button></div>
+    <div id="prof-stats" class="hint"></div>
+    <div id="prof-chart"></div>
+    <div id="prof-read" class="hint"></div>
+  </section>
+
   <!-- Meteo traka -->
   <section id="meteo-bar" class="hidden" aria-label="Meteo prognoza">
     <div class="meteo-head">
@@ -131,6 +140,7 @@
   <script src="vendor/leaflet.js"></script>
   <script src="geoid.js"></script>
   <script src="app.js"></script>
+  <script src="profile.js"></script>
   <script src="meteo.js"></script>
 </body>
 </html>

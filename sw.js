@@ -1,12 +1,12 @@
 /* Service worker: aplikacija radi offline, pločice karata se spremaju u memoriju */
-const APP_CACHE = 'app-v8';
+const APP_CACHE = 'app-v9';
 const TILE_CACHE = 'tiles-v1';
 const APP_FILES = [
   './', 'index.html', 'about.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css',
   'vendor/images/layers.png', 'vendor/images/layers-2x.png',
   'vendor/images/marker-icon.png', 'vendor/images/marker-icon-2x.png', 'vendor/images/marker-shadow.png',
-  'icons/icon-192.png', 'icons/icon-512.png', 'meteo.js', 'geoid.js',
+  'icons/icon-192.png', 'icons/icon-512.png', 'meteo.js', 'geoid.js', 'profile.js',
 ];
 const TILE_HOSTS = ['tile.opentopomap.org', 'server.arcgisonline.com', 'tile.waymarkedtrails.org'];
 
