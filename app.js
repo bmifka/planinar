@@ -116,7 +116,9 @@ function stopGps() {
   setLocateBtn();
 }
 function onFix(pos) {
-  const { latitude: lat, longitude: lon, accuracy, altitude, heading, speed } = pos.coords;
+  const { latitude: lat, longitude: lon, accuracy, heading, speed } = pos.coords;
+  // GPS visina je iznad elipsoida WGS84; oduzmi geoid da dobiješ nadmorsku visinu (u HR oko 45 m razlike)
+  const altitude = pos.coords.altitude == null ? null : pos.coords.altitude - geoidN(lat, lon);
   const first = !lastFix;
   lastFix = { lat, lon, accuracy, altitude, heading, speed, t: pos.timestamp };
   gpsMarker.setLatLng([lat, lon]).addTo(map);
