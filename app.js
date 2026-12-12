@@ -430,9 +430,17 @@ for (const t of tracks) drawTrack(t);
 
 /* ---------- snimanje trase ---------- */
 let recording = false, rec = store.get('rec', null), recLine = null, wakeLock = null;
+const GAP_MS = 60 * 1000, GAP_M = 50; // ovoliki prekid (ugašen ekran) počinje novi dio trase
+// Točka [lat, lon, ele, t, novi] : peti element 1 znači da je prije nje trasa bila prekinuta.
+function segsOf(pts) {
+  const out = [];
+  for (const p of pts) { if (!out.length || p[4]) out.push([]); out[out.length - 1].push(p); }
+  return out;
+}
 function toGpx(name, pts) {
-  const trkpts = pts.map((p) => `      <trkpt lat="${p[0].toFixed(7)}" lon="${p[1].toFixed(7)}">${p[2] != null ? `<ele>${p[2].toFixed(1)}</ele>` : ''}<time>${new Date(p[3]).toISOString()}</time></trkpt>`).join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Planinar" xmlns="http://www.topografix.com/GPX/1/1">\n  <trk><name>${esc(name)}</name>\n    <trkseg>\n${trkpts}\n    </trkseg>\n  </trk>\n</gpx>\n`;
+  const seg = (ps) => ps.map((p) => `      <trkpt lat="${p[0].toFixed(7)}" lon="${p[1].toFixed(7)}">${p[2] != null ? `<ele>${p[2].toFixed(1)}</ele>` : ''}<time>${new Date(p[3]).toISOString()}</time></trkpt>`).join('\n');
+  const segs = segsOf(pts).map((ps) => `    <trkseg>\n${seg(ps)}\n    </trkseg>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Planinar" xmlns="http://www.topografix.com/GPX/1/1">\n  <trk><name>${esc(name)}</name>\n${segs}\n  </trk>\n</gpx>\n`;
 }
 async function keepAwake() {
   try { if ('wakeLock' in navigator && recording && document.visibilityState === 'visible') wakeLock = await navigator.wakeLock.request('screen'); } catch {}
@@ -443,21 +451,30 @@ function updateRecUi() {
   $('#rec-toggle').textContent = recording ? '■ Zaustavi snimanje' : '● Snimaj trasu';
   $('#rec-toggle').classList.toggle('danger', recording);
   if (recording && rec) {
-    const s = trackStats([rec.pts]);
-    $('#rec-stats').textContent = `${fmtKm(s.dist)}${s.up ? ` · ↑${Math.round(s.up)} m` : ''}`;
+    const s = trackStats(segsOf(rec.pts));
+    const txt = `${fmtKm(s.dist)}${s.up ? ` · ↑${Math.round(s.up)} m` : ''}`;
+    $('#rec-stats').textContent = txt;
+    $('#pocket-stats').textContent = txt;
   }
+  if (!recording) setPocket(false);
 }
 function startRec(resume = false) {
   if (!resume) rec = { start: Date.now(), pts: [] };
   recording = true; store.set('rec', rec);
-  recLine = L.polyline(rec.pts.map((p) => [p[0], p[1]]), { color: '#e0605a', weight: 5 }).addTo(map);
+  const rings = segsOf(rec.pts).map((ps) => ps.map((p) => [p[0], p[1]]));
+  recLine = L.polyline(rings.length ? rings : [[]], { color: '#e0605a', weight: 5 }).addTo(map);
   follow = true; startGps(); setLocateBtn(); keepAwake(); updateRecUi();
 }
 function addRecPoint(f) {
   if (f.accuracy > 30) return;
   const p = [f.lat, f.lon, f.altitude, f.t], last = rec.pts[rec.pts.length - 1];
   if (last && haversine(last, p) < 5) return;
-  rec.pts.push(p); recLine.addLatLng([f.lat, f.lon]); store.set('rec', rec); updateRecUi();
+  const rings = recLine.getLatLngs();
+  if (last && f.t - last[3] > GAP_MS && haversine(last, p) > GAP_M) {
+    p[4] = 1; rings.push([]); // ne crtaj ravnu crtu preko dijela koji nije snimljen
+    toast(`Snimanje je bilo prekinuto ${Math.round((f.t - last[3]) / 60000)} min (ugašen ekran?). Taj dio trase nedostaje. Koristi 🌙 Džep.`, 7000);
+  }
+  rec.pts.push(p); recLine.addLatLng([f.lat, f.lon], rings[rings.length - 1]); store.set('rec', rec); updateRecUi();
 }
 function stopRec() {
   recording = false;
@@ -472,7 +489,28 @@ function stopRec() {
   rec = null; store.set('rec', null); updateRecUi(); renderTracks();
 }
 $('#rec-toggle').addEventListener('click', () => (recording ? stopRec() : startRec()));
+
+/* Džepni način: ekran ostaje upaljen (pa GPS radi), ali je crn: na OLED ekranu skoro ne troši bateriju.
+   Izlaz: drži prst 2 sekunde, da se ne ugasi slučajno u džepu. */
+let pocketTimer = null;
+function setPocket(on) {
+  $('#pocket').classList.toggle('hidden', !on);
+  if (on) { keepAwake(); document.documentElement.requestFullscreen?.().catch(() => {}); }
+  else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+$('#rec-pocket').addEventListener('click', () => setPocket(true));
+const pocket = $('#pocket');
+pocket.addEventListener('pointerdown', () => {
+  pocket.classList.add('holding');
+  pocketTimer = setTimeout(() => { pocket.classList.remove('holding'); setPocket(false); }, 2000);
+});
+for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) {
+  pocket.addEventListener(ev, () => { clearTimeout(pocketTimer); pocket.classList.remove('holding'); });
+}
+pocket.addEventListener('contextmenu', (e) => e.preventDefault());
 if (rec) { startRec(true); toast('Nastavljam snimanje trase.'); }
 
 /* ---------- service worker ---------- */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW', e));
+// Traži da preglednik ne briše spremljene karte kad mu ponestane mjesta
+if (navigator.storage?.persist) navigator.storage.persisted().then((p) => p || navigator.storage.persist()).catch(() => {});

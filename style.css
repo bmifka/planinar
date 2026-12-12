@@ -29,7 +29,16 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
 
 #rec-banner { position: fixed; top: calc(48px + var(--safe-t)); left: 50%; transform: translateX(-50%);
   z-index: 1000; background: var(--danger); color: #fff; padding: 6px 12px; border-radius: 999px;
-  font-size: 14px; font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  font-size: 14px; font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,.3);
+  display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#rec-banner button { border: 0; border-radius: 999px; background: rgba(0,0,0,.35); color: #fff;
+  padding: 3px 10px; font: inherit; font-size: 13px; }
+#pocket { position: fixed; inset: 0; z-index: 5000; background: #000; color: #555; display: grid;
+  place-items: center; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+#pocket .pocket-box { font-size: 18px; line-height: 1.6; }
+#pocket #pocket-stats { font-size: 28px; font-weight: 700; color: #777; }
+#pocket .pocket-hint { margin-top: 18px; font-size: 13px; color: #444; }
+#pocket.holding .pocket-hint { color: #aaa; }
 
 /* floating buttons */
 #fab { position: fixed; right: 12px; bottom: calc(28px + var(--safe-b)); z-index: 1000;
