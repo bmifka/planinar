@@ -38,7 +38,8 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
 #pocket .pocket-box { font-size: 18px; line-height: 1.6; }
 #pocket #pocket-stats { font-size: 28px; font-weight: 700; color: #777; }
 #pocket .pocket-hint { margin-top: 18px; font-size: 13px; color: #444; }
-#pocket.holding .pocket-hint { color: #aaa; }
+#pocket-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: rgba(242,165,65,.18); pointer-events: none; }
+#pocket .pocket-arrow { position: absolute; left: 0; right: 0; bottom: calc(14px + var(--safe-b)); font-size: 28px; color: #333; pointer-events: none; }
 
 /* floating buttons */
 #fab { position: fixed; right: 12px; bottom: calc(28px + var(--safe-b)); z-index: 1000;

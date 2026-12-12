@@ -491,21 +491,30 @@ function stopRec() {
 $('#rec-toggle').addEventListener('click', () => (recording ? stopRec() : startRec()));
 
 /* Džepni način: ekran ostaje upaljen (pa GPS radi), ali je crn: na OLED ekranu skoro ne troši bateriju.
-   Izlaz: drži prst 2 sekunde, da se ne ugasi slučajno u džepu. */
-let pocketTimer = null;
+   Izlaz: povuci prst od dna ekrana prema gore preko većeg dijela ekrana. To se u džepu slučajno ne dogodi. */
+const SWIPE_START = 0.75, SWIPE_LEN = 0.6; // početak u donjoj četvrtini, potez preko 60 % visine
+let swipe = null;
 function setPocket(on) {
   $('#pocket').classList.toggle('hidden', !on);
+  $('#pocket-bar').style.height = '0';
   if (on) { keepAwake(); document.documentElement.requestFullscreen?.().catch(() => {}); }
   else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 $('#rec-pocket').addEventListener('click', () => setPocket(true));
 const pocket = $('#pocket');
-pocket.addEventListener('pointerdown', () => {
-  pocket.classList.add('holding');
-  pocketTimer = setTimeout(() => { pocket.classList.remove('holding'); setPocket(false); }, 2000);
+pocket.addEventListener('pointerdown', (e) => {
+  const H = innerHeight;
+  swipe = e.clientY > H * SWIPE_START ? { id: e.pointerId, y0: e.clientY } : null;
+  if (swipe) try { pocket.setPointerCapture(e.pointerId); } catch { /* nije bitno */ }
 });
-for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) {
-  pocket.addEventListener(ev, () => { clearTimeout(pocketTimer); pocket.classList.remove('holding'); });
+pocket.addEventListener('pointermove', (e) => {
+  if (!swipe || e.pointerId !== swipe.id) return;
+  const f = Math.max(0, Math.min(1, (swipe.y0 - e.clientY) / (innerHeight * SWIPE_LEN)));
+  $('#pocket-bar').style.height = `${f * 100}%`;
+  if (f >= 1) { swipe = null; setPocket(false); }
+});
+for (const ev of ['pointerup', 'pointercancel']) {
+  pocket.addEventListener(ev, () => { swipe = null; $('#pocket-bar').style.height = '0'; });
 }
 pocket.addEventListener('contextmenu', (e) => e.preventDefault());
 if (rec) { startRec(true); toast('Nastavljam snimanje trase.'); }
