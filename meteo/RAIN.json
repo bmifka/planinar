@@ -1,100 +1,8 @@
 {
   "category": "RAIN",
-  "generated": "2026-12-23 09:25:02 UTC",
+  "generated": "2026-12-23 22:05:02 UTC",
   "count": 137,
   "slides": [
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_00-30-00.png",
-      "display_time": "23.12.2026 00:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_01-00-00.png",
-      "display_time": "23.12.2026 01:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_01-30-00.png",
-      "display_time": "23.12.2026 01:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_02-00-00.png",
-      "display_time": "23.12.2026 02:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_02-30-00.png",
-      "display_time": "23.12.2026 02:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_03-00-00.png",
-      "display_time": "23.12.2026 03:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_03-30-00.png",
-      "display_time": "23.12.2026 03:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_04-00-00.png",
-      "display_time": "23.12.2026 04:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_04-30-00.png",
-      "display_time": "23.12.2026 04:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_05-00-00.png",
-      "display_time": "23.12.2026 05:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_05-30-00.png",
-      "display_time": "23.12.2026 05:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_06-00-00.png",
-      "display_time": "23.12.2026 06:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_06-30-00.png",
-      "display_time": "23.12.2026 06:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_07-00-00.png",
-      "display_time": "23.12.2026 07:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_07-30-00.png",
-      "display_time": "23.12.2026 07:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_08-00-00.png",
-      "display_time": "23.12.2026 08:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_08-30-00.png",
-      "display_time": "23.12.2026 08:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_09-00-00.png",
-      "display_time": "23.12.2026 09:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_09-30-00.png",
-      "display_time": "23.12.2026 09:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_10-00-00.png",
-      "display_time": "23.12.2026 10:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_10-30-00.png",
-      "display_time": "23.12.2026 10:30"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_11-00-00.png",
-      "display_time": "23.12.2026 11:00"
-    },
-    {
-      "file": "images/RAIN/WRF_Rain_d03_2026-12-23_11-30-00.png",
-      "display_time": "23.12.2026 11:30"
-    },
     {
       "file": "images/RAIN/WRF_Rain_d03_2026-12-23_12-30-00.png",
       "display_time": "23.12.2026 12:30"
@@ -550,6 +458,98 @@
     {
       "file": "images/RAIN/WRF_Rain_d03_2026-12-25_23-00-00.png",
       "display_time": "25.12.2026 23:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-25_23-30-00.png",
+      "display_time": "25.12.2026 23:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_00-30-00.png",
+      "display_time": "26.12.2026 00:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_01-00-00.png",
+      "display_time": "26.12.2026 01:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_01-30-00.png",
+      "display_time": "26.12.2026 01:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_02-00-00.png",
+      "display_time": "26.12.2026 02:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_02-30-00.png",
+      "display_time": "26.12.2026 02:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_03-00-00.png",
+      "display_time": "26.12.2026 03:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_03-30-00.png",
+      "display_time": "26.12.2026 03:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_04-00-00.png",
+      "display_time": "26.12.2026 04:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_04-30-00.png",
+      "display_time": "26.12.2026 04:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_05-00-00.png",
+      "display_time": "26.12.2026 05:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_05-30-00.png",
+      "display_time": "26.12.2026 05:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_06-00-00.png",
+      "display_time": "26.12.2026 06:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_06-30-00.png",
+      "display_time": "26.12.2026 06:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_07-00-00.png",
+      "display_time": "26.12.2026 07:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_07-30-00.png",
+      "display_time": "26.12.2026 07:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_08-00-00.png",
+      "display_time": "26.12.2026 08:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_08-30-00.png",
+      "display_time": "26.12.2026 08:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_09-00-00.png",
+      "display_time": "26.12.2026 09:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_09-30-00.png",
+      "display_time": "26.12.2026 09:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_10-00-00.png",
+      "display_time": "26.12.2026 10:00"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_10-30-00.png",
+      "display_time": "26.12.2026 10:30"
+    },
+    {
+      "file": "images/RAIN/WRF_Rain_d03_2026-12-26_11-00-00.png",
+      "display_time": "26.12.2026 11:00"
     }
   ]
 }
