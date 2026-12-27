@@ -1,100 +1,8 @@
 {
   "category": "TEMP",
-  "generated": "2026-12-26 20:10:02 UTC",
-  "count": 75,
+  "generated": "2026-12-27 10:00:01 UTC",
+  "count": 137,
   "slides": [
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_12-30-00.png",
-      "display_time": "26.12.2026 12:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_13-00-00.png",
-      "display_time": "26.12.2026 13:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_13-30-00.png",
-      "display_time": "26.12.2026 13:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_14-00-00.png",
-      "display_time": "26.12.2026 14:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_14-30-00.png",
-      "display_time": "26.12.2026 14:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_15-00-00.png",
-      "display_time": "26.12.2026 15:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_15-30-00.png",
-      "display_time": "26.12.2026 15:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_16-00-00.png",
-      "display_time": "26.12.2026 16:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_16-30-00.png",
-      "display_time": "26.12.2026 16:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_17-00-00.png",
-      "display_time": "26.12.2026 17:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_17-30-00.png",
-      "display_time": "26.12.2026 17:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_18-00-00.png",
-      "display_time": "26.12.2026 18:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_18-30-00.png",
-      "display_time": "26.12.2026 18:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_19-00-00.png",
-      "display_time": "26.12.2026 19:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_19-30-00.png",
-      "display_time": "26.12.2026 19:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_20-00-00.png",
-      "display_time": "26.12.2026 20:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_20-30-00.png",
-      "display_time": "26.12.2026 20:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_21-00-00.png",
-      "display_time": "26.12.2026 21:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_21-30-00.png",
-      "display_time": "26.12.2026 21:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_22-00-00.png",
-      "display_time": "26.12.2026 22:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_22-30-00.png",
-      "display_time": "26.12.2026 22:30"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_23-00-00.png",
-      "display_time": "26.12.2026 23:00"
-    },
-    {
-      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-26_23-30-00.png",
-      "display_time": "26.12.2026 23:30"
-    },
     {
       "file": "images/TEMP/WRF_AirTemp_d03_2026-12-27_00-30-00.png",
       "display_time": "27.12.2026 00:30"
@@ -302,6 +210,346 @@
     {
       "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_03-00-00.png",
       "display_time": "28.12.2026 03:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_03-30-00.png",
+      "display_time": "28.12.2026 03:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_04-00-00.png",
+      "display_time": "28.12.2026 04:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_04-30-00.png",
+      "display_time": "28.12.2026 04:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_05-00-00.png",
+      "display_time": "28.12.2026 05:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_05-30-00.png",
+      "display_time": "28.12.2026 05:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_06-00-00.png",
+      "display_time": "28.12.2026 06:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_06-30-00.png",
+      "display_time": "28.12.2026 06:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_07-00-00.png",
+      "display_time": "28.12.2026 07:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_07-30-00.png",
+      "display_time": "28.12.2026 07:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_08-00-00.png",
+      "display_time": "28.12.2026 08:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_08-30-00.png",
+      "display_time": "28.12.2026 08:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_09-00-00.png",
+      "display_time": "28.12.2026 09:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_09-30-00.png",
+      "display_time": "28.12.2026 09:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_10-00-00.png",
+      "display_time": "28.12.2026 10:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_10-30-00.png",
+      "display_time": "28.12.2026 10:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_11-00-00.png",
+      "display_time": "28.12.2026 11:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_11-30-00.png",
+      "display_time": "28.12.2026 11:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_12-30-00.png",
+      "display_time": "28.12.2026 12:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_13-00-00.png",
+      "display_time": "28.12.2026 13:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_13-30-00.png",
+      "display_time": "28.12.2026 13:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_14-00-00.png",
+      "display_time": "28.12.2026 14:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_14-30-00.png",
+      "display_time": "28.12.2026 14:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_15-00-00.png",
+      "display_time": "28.12.2026 15:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_15-30-00.png",
+      "display_time": "28.12.2026 15:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_16-00-00.png",
+      "display_time": "28.12.2026 16:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_16-30-00.png",
+      "display_time": "28.12.2026 16:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_17-00-00.png",
+      "display_time": "28.12.2026 17:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_17-30-00.png",
+      "display_time": "28.12.2026 17:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_18-00-00.png",
+      "display_time": "28.12.2026 18:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_18-30-00.png",
+      "display_time": "28.12.2026 18:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_19-00-00.png",
+      "display_time": "28.12.2026 19:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_19-30-00.png",
+      "display_time": "28.12.2026 19:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_20-00-00.png",
+      "display_time": "28.12.2026 20:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_20-30-00.png",
+      "display_time": "28.12.2026 20:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_21-00-00.png",
+      "display_time": "28.12.2026 21:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_21-30-00.png",
+      "display_time": "28.12.2026 21:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_22-00-00.png",
+      "display_time": "28.12.2026 22:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_22-30-00.png",
+      "display_time": "28.12.2026 22:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_23-00-00.png",
+      "display_time": "28.12.2026 23:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-28_23-30-00.png",
+      "display_time": "28.12.2026 23:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_00-30-00.png",
+      "display_time": "29.12.2026 00:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_01-00-00.png",
+      "display_time": "29.12.2026 01:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_01-30-00.png",
+      "display_time": "29.12.2026 01:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_02-00-00.png",
+      "display_time": "29.12.2026 02:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_02-30-00.png",
+      "display_time": "29.12.2026 02:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_03-00-00.png",
+      "display_time": "29.12.2026 03:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_03-30-00.png",
+      "display_time": "29.12.2026 03:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_04-00-00.png",
+      "display_time": "29.12.2026 04:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_04-30-00.png",
+      "display_time": "29.12.2026 04:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_05-00-00.png",
+      "display_time": "29.12.2026 05:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_05-30-00.png",
+      "display_time": "29.12.2026 05:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_06-00-00.png",
+      "display_time": "29.12.2026 06:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_06-30-00.png",
+      "display_time": "29.12.2026 06:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_07-00-00.png",
+      "display_time": "29.12.2026 07:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_07-30-00.png",
+      "display_time": "29.12.2026 07:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_08-00-00.png",
+      "display_time": "29.12.2026 08:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_08-30-00.png",
+      "display_time": "29.12.2026 08:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_09-00-00.png",
+      "display_time": "29.12.2026 09:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_09-30-00.png",
+      "display_time": "29.12.2026 09:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_10-00-00.png",
+      "display_time": "29.12.2026 10:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_10-30-00.png",
+      "display_time": "29.12.2026 10:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_11-00-00.png",
+      "display_time": "29.12.2026 11:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_11-30-00.png",
+      "display_time": "29.12.2026 11:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_12-30-00.png",
+      "display_time": "29.12.2026 12:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_13-00-00.png",
+      "display_time": "29.12.2026 13:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_13-30-00.png",
+      "display_time": "29.12.2026 13:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_14-00-00.png",
+      "display_time": "29.12.2026 14:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_14-30-00.png",
+      "display_time": "29.12.2026 14:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_15-00-00.png",
+      "display_time": "29.12.2026 15:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_15-30-00.png",
+      "display_time": "29.12.2026 15:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_16-00-00.png",
+      "display_time": "29.12.2026 16:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_16-30-00.png",
+      "display_time": "29.12.2026 16:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_17-00-00.png",
+      "display_time": "29.12.2026 17:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_17-30-00.png",
+      "display_time": "29.12.2026 17:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_18-00-00.png",
+      "display_time": "29.12.2026 18:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_18-30-00.png",
+      "display_time": "29.12.2026 18:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_19-00-00.png",
+      "display_time": "29.12.2026 19:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_19-30-00.png",
+      "display_time": "29.12.2026 19:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_20-00-00.png",
+      "display_time": "29.12.2026 20:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_20-30-00.png",
+      "display_time": "29.12.2026 20:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_21-00-00.png",
+      "display_time": "29.12.2026 21:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_21-30-00.png",
+      "display_time": "29.12.2026 21:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_22-00-00.png",
+      "display_time": "29.12.2026 22:00"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_22-30-00.png",
+      "display_time": "29.12.2026 22:30"
+    },
+    {
+      "file": "images/TEMP/WRF_AirTemp_d03_2026-12-29_23-00-00.png",
+      "display_time": "29.12.2026 23:00"
     }
   ]
 }
