@@ -1,56 +1,8 @@
 {
   "category": "CAPE",
-  "generated": "2026-12-30 09:40:01 UTC",
+  "generated": "2026-12-30 21:40:02 UTC",
   "count": 72,
   "slides": [
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_00-00-00.png",
-      "display_time": "30.12.2026 00:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_01-00-00.png",
-      "display_time": "30.12.2026 01:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_02-00-00.png",
-      "display_time": "30.12.2026 02:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_03-00-00.png",
-      "display_time": "30.12.2026 03:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_04-00-00.png",
-      "display_time": "30.12.2026 04:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_05-00-00.png",
-      "display_time": "30.12.2026 05:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_06-00-00.png",
-      "display_time": "30.12.2026 06:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_07-00-00.png",
-      "display_time": "30.12.2026 07:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_08-00-00.png",
-      "display_time": "30.12.2026 08:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_09-00-00.png",
-      "display_time": "30.12.2026 09:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_10-00-00.png",
-      "display_time": "30.12.2026 10:00"
-    },
-    {
-      "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_11-00-00.png",
-      "display_time": "30.12.2026 11:00"
-    },
     {
       "file": "images/CAPE/WRF_CAPE_d03_2026-12-30_12-00-00.png",
       "display_time": "30.12.2026 12:00"
@@ -290,6 +242,54 @@
     {
       "file": "images/CAPE/WRF_CAPE_d03_2027-01-01_23-00-00.png",
       "display_time": "01.01.2027 23:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_00-00-00.png",
+      "display_time": "02.01.2027 00:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_01-00-00.png",
+      "display_time": "02.01.2027 01:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_02-00-00.png",
+      "display_time": "02.01.2027 02:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_03-00-00.png",
+      "display_time": "02.01.2027 03:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_04-00-00.png",
+      "display_time": "02.01.2027 04:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_05-00-00.png",
+      "display_time": "02.01.2027 05:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_06-00-00.png",
+      "display_time": "02.01.2027 06:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_07-00-00.png",
+      "display_time": "02.01.2027 07:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_08-00-00.png",
+      "display_time": "02.01.2027 08:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_09-00-00.png",
+      "display_time": "02.01.2027 09:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_10-00-00.png",
+      "display_time": "02.01.2027 10:00"
+    },
+    {
+      "file": "images/CAPE/WRF_CAPE_d03_2027-01-02_11-00-00.png",
+      "display_time": "02.01.2027 11:00"
     }
   ]
 }
